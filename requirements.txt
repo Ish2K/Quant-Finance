@@ -1,0 +1,11 @@
+# Python 3.12. The native IB API is installed separately.
+ib-insync==0.9.86
+python-dotenv
+pandas>=2.2
+numpy>=2.0
+pytz
+pandas-ta
+redis>=5
+psycopg2-binary
+fyers-apiv3
+scikit-learn

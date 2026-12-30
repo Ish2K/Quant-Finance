@@ -1,10 +1,13 @@
-import redis
-import json
+"""Compatibility entry point for quant_finance.signals."""
 
-redis_client = redis.Redis(host="127.0.0.1", port=6379, db=0, password="p@ss$12E4")
+import sys
+from pathlib import Path
 
-msg = {
-    "signal":1
-}
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-redis_client.publish("MSFT_trade", json.dumps(msg))
+from quant_finance.signals import main
+
+
+if __name__ == "__main__":
+    main()

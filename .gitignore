@@ -14,9 +14,14 @@ build
 /.tox/
 ibapi
 ibapi.egg-info
-tests
+.pytest_cache/
+.ruff_cache/
 venv
+.venv/
 *.csv
 .conda
 models/*
 *.pkl
+qs/
+.env
+/scripts/response.html

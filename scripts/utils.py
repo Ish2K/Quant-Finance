@@ -1,15 +1,17 @@
-def loadDataIBKR(ib, symbol, endDateTime, durationStr, barSizeSetting, whatToShow, useRTH, formatDate, keepUpToDate):
+"""Compatibility entry point for quant_finance.broker."""
 
-    contract = Stock(symbol, 'SMART', 'USD')
-    bars = ib.reqHistoricalData(
-            contract,
-            endDateTime='20240315 09:15:00 US/Eastern',
-            durationStr='900 S',
-            barSizeSetting='5 secs',
-            whatToShow='TRADES',
-            useRTH=True,
-            formatDate=1,
-            keepUpToDate=True
-            )
-    return bars
+import sys
+from pathlib import Path
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from quant_finance.broker import historical_bars
+
+
+def loadDataIBKR(ib, symbol, endDateTime, durationStr, barSizeSetting, whatToShow,
+                 useRTH, formatDate, keepUpToDate):
+    return historical_bars(
+        ib, symbol, endDateTime, durationStr, barSizeSetting, whatToShow,
+        useRTH, formatDate, keepUpToDate,
+    )
